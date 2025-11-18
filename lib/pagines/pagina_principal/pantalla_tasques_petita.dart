@@ -1,4 +1,5 @@
 import 'package:app_tasques/colors.app.dart';
+import 'package:app_tasques/components/item_tasca.dart';
 import 'package:flutter/material.dart';
 
 class PantallaTasquesPetita extends StatelessWidget {
@@ -9,35 +10,64 @@ class PantallaTasquesPetita extends StatelessWidget {
     return Scaffold(
       backgroundColor: ColorsApp.colorPrimari,
       appBar: AppBar(
-        backgroundColor: Colors.black,
+        backgroundColor: ColorsApp.colorNegre,
         actions: [
           IconButton(
             onPressed: () {},
-            icon: Icon(Icons.person, color: Colors.white),
+            icon: Icon(Icons.person, color: ColorsApp.colorBlanc),
           ),
         ],
         title: Center(
-          child: Text("hola", style: TextStyle(color: Colors.white)),
+          child: Text("hola", style: TextStyle(color: ColorsApp.colorBlanc)),
         ),
       ),
       floatingActionButton: Column(
         mainAxisAlignment: MainAxisAlignment.end,
         children: [
           FloatingActionButton(
-            shape: const CircleBorder(),
+            shape:  CircleBorder(
+               side:BorderSide(color: ColorsApp.colorBlanc, width: 2)
+            ),
             onPressed: () {},
-            backgroundColor: Colors.deepPurple[300],
-            child: Icon(Icons.favorite, color: Colors.white),
+            backgroundColor:  ColorsApp.colorSecundari,
+            child: Icon(Icons.favorite, color: ColorsApp.colorBlanc),
           ),
+          SizedBox(height: 10,),
           FloatingActionButton(
-            shape: const CircleBorder(),
+            shape: CircleBorder(
+              side:BorderSide(color: ColorsApp.colorBlanc, width: 2)
+            ),
             onPressed: () {},
-            backgroundColor: Colors.deepPurple[300],
-            child: Icon(Icons.favorite, color: Colors.white),
+            backgroundColor: ColorsApp.colorSecundari,
+            child: Icon(Icons.add, color: ColorsApp.colorBlanc),
+
           ),
         ],
       ),
-      body: Center(child: Text("pantalla Petita")),
+      body: Column(
+        children: [
+          Container(
+            width: double.infinity,
+            height: 2,
+            decoration: BoxDecoration(
+              color: ColorsApp.colorBlanc,
+              boxShadow: [
+                BoxShadow(
+                  blurRadius: 2,
+                ),
+              ],
+            ),
+          ),
+          Expanded(
+            child: ListView.builder(
+              itemCount: 30,
+              itemBuilder: (context, index){
+              return ItemTasca(valorText: index.toString(),);
+            },
+            ),
+          ),
+        ],
+      ),
     );
   }
 }
