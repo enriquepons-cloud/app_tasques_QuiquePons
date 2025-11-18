@@ -39,20 +39,24 @@ class _ItemTascaState extends State<ItemTasca> {
       ),
       child: Row(
         children: [
-          Checkbox(
-            side: BorderSide(
-              color: ColorsApp.colorBlanc,
-              width: 2,
+          Transform.scale(
+            scale: 1.2,
+            child: Checkbox(
+              side: BorderSide(
+                color: ColorsApp.colorBlanc,
+                width: 2,
+              ),
+              shape: CircleBorder(),
+              value: valorcheckbox,
+              checkColor: ColorsApp.colorRosa,
+              activeColor: ColorsApp.colorBlanc,
+              hoverColor: ColorsApp.colorPrimari,
+              onChanged: (valor) {
+                setState(() {
+                  valorcheckbox = valor ?? false;
+                });
+              },
             ),
-            shape: CircleBorder(),
-            value: valorcheckbox,
-            checkColor: ColorsApp.colorRosa,
-            activeColor: ColorsApp.colorBlanc,
-            onChanged: (valor) {
-              setState(() {
-                valorcheckbox = valor ?? false;
-              });
-            },
           ),
           Text(
             widget.valorText + " - Tasca a fer.",
