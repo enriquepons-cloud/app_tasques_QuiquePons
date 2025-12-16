@@ -1,4 +1,6 @@
 import 'package:app_tasques/colors.app.dart';
+import 'package:app_tasques/data/repositori_tasca.dart';
+import 'package:app_tasques/data/tasca.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_slidable/flutter_slidable.dart';
 
@@ -6,11 +8,13 @@ class ItemTasca extends StatefulWidget {
   final String valorText;
 
   final bool valorInicialcheckbox;
+  final int indexTasca;
 
   const ItemTasca({
     super.key,
     this.valorInicialcheckbox = false,
     this.valorText = "",
+    required this.indexTasca,
   });
 
   @override
@@ -46,7 +50,10 @@ class _ItemTascaState extends State<ItemTasca> {
             icon: Icons.delete,
             borderRadius: BorderRadius.circular(10),
             backgroundColor: ColorsApp.colorRefusar,
-            onPressed: (context) {},
+            onPressed: (context) {
+              RepositoriTasca repositoriTasca = RepositoriTasca();
+              repositoriTasca.eliminarTasca(widget.indexTasca);
+            },
           ),
         ],
       ),
@@ -72,11 +79,19 @@ class _ItemTascaState extends State<ItemTasca> {
                   setState(() {
                     valorcheckbox = valor ?? false;
                   });
+                  RepositoriTasca repositoriTasca = RepositoriTasca();
+                  Tasca tascaActualitzada = Tasca(
+                    titol: widget.valorText,
+                    completada: valorcheckbox,
+                  );
+                  repositoriTasca.actualitzarTasca(
+                    widget.indexTasca, tascaActualitzada,
+                  );
                 },
               ),
             ),
             Text(
-              widget.valorText + " - Tasca a fer.",
+              widget.valorText,
               style: TextStyle(
                 color: ColorsApp.colorBlanc,
                 fontSize: 16,
